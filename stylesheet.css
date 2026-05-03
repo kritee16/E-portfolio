@@ -1,0 +1,454 @@
+/* =========================
+   GLOBAL RESET
+========================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  background: #f5ebe0;
+  color: #3b2f2a;
+}
+
+/* =========================
+   HIDE SCROLLBAR (BUT KEEP SCROLL)
+========================= */
+
+html {
+  scrollbar-width: none;
+  scroll-behavior: smooth;
+}
+
+body {
+  -ms-overflow-style: none;
+}
+
+body::-webkit-scrollbar {
+  width: 0px;
+  background: transparent;
+}
+
+/* =========================
+   NAV
+========================= */
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30px 70px;
+  flex-wrap: wrap;
+}
+
+.logo {
+  font-size: 16px;
+  letter-spacing: 2px;
+  color: #5c4438;
+  font-weight: 500;
+}
+
+nav a {
+  margin-left: 22px;
+  text-decoration: none;
+  color: #7a6a60;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+nav a:hover,
+nav a.active {
+  color: #a6785a;
+}
+
+.module {
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: #7a6a60;
+  margin-top: 5px;
+  text-transform: uppercase;
+}
+
+/* =========================
+   HOME HERO
+========================= */
+
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 90px 70px;
+  gap: 80px;
+}
+
+.text {
+  max-width: 600px;
+}
+
+.tag {
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #a6785a;
+  margin-bottom: 18px;
+}
+
+h1 {
+  font-size: 44px;
+  font-weight: 500;
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+.desc {
+  color: #6b5a52;
+  line-height: 1.7;
+  margin-bottom: 30px;
+}
+
+/* =========================
+   BUTTON
+========================= */
+
+.btn {
+  display: inline-block;
+  padding: 12px 22px;
+  border: 1px solid #a6785a;
+  color: #a6785a;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background: #a6785a;
+  color: #f5ebe0;
+}
+
+/* =========================
+   ABOUT PAGE
+========================= */
+
+.about {
+  padding: 90px 70px;
+}
+
+.about-hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 80px;
+  margin-bottom: 80px;
+}
+
+.about-text {
+  max-width: 600px;
+}
+
+.about-text h1 {
+  font-size: 44px;
+  font-weight: 500;
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+.about-img img {
+  width: 320px;
+  height: 420px;
+  object-fit: cover;
+  border-radius: 14px;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.15);
+}
+
+/* =========================
+   ACHIEVEMENTS / REFLECTION
+========================= */
+
+.achievements,
+.projects,
+.reflection {
+  padding: 90px 70px;
+}
+
+.achieve-grid,
+.reflection-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.achieve-card,
+.reflection-card {
+  background: #fffaf5;
+  border: 1px solid #d6b9a3;
+  padding: 25px;
+  border-radius: 10px;
+  transition: 0.2s;
+}
+
+/* =========================
+   PROJECTS
+========================= */
+
+.project-card {
+  margin-bottom: 80px;
+}
+
+.project-images {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.project-images img {
+  width: 100%;
+  max-width: 320px;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid #d6b9a3;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.project-images img:hover {
+  transform: scale(1.02);
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+  padding: 30px 70px;
+  color: #7a6a60;
+  font-size: 13px;
+  border-top: 1px solid #e7d3c1;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 1024px) {
+
+  .hero,
+  .about-hero {
+    flex-direction: column;
+    text-align: center;
+    gap: 40px;
+  }
+
+  .achieve-grid,
+  .reflection-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+
+  .nav {
+    flex-direction: column;
+    gap: 15px;
+    padding: 20px;
+  }
+
+  h1 {
+    font-size: 32px;
+  }
+
+  .hero,
+  .about,
+  .achievements,
+  .projects,
+  .reflection {
+    padding: 40px 20px;
+  }
+}
+
+/* =========================
+   LIGHTBOX (ONLY ADDITION ⭐)
+========================= */
+
+.lightbox {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.85);
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.lightbox img {
+  max-width: 80%;
+  max-height: 80%;
+  border-radius: 10px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+  cursor: zoom-out;
+}
+
+/* =========================
+   HOME PAGE DESIGN LAYER ✨
+========================= */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+}
+
+/* soft background glow blobs */
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  filter: blur(90px);
+  z-index: 0;
+  opacity: 0.35;
+}
+
+.hero::before {
+  background: #d8b4a0;
+  top: -150px;
+  right: -150px;
+}
+
+.hero::after {
+  background: #c9a7ff;
+  bottom: -180px;
+  left: -180px;
+}
+
+/* keep content above background blobs */
+.hero .text,
+.hero .design {
+  position: relative;
+  z-index: 2;
+}
+
+/* design box */
+.design {
+  width: 320px;
+  height: 420px;
+  border-radius: 14px;
+  border: 1px solid #d6b9a3;
+  background: linear-gradient(145deg, #fffaf5, #f3e3d7);
+  box-shadow: 0 25px 60px rgba(0,0,0,0.10);
+  position: relative;
+  overflow: hidden;
+}
+
+/* soft light streak (REPLACED LINE ✔) */
+.design::before {
+  content: "";
+  position: absolute;
+  width: 120px;
+  height: 100%;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(166, 120, 90, 0.25),
+    transparent
+  );
+  opacity: 0.6;
+}
+
+/* small aesthetic dot accent */
+.design::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: #a6785a;
+  border-radius: 50%;
+  top: 30px;
+  left: 30px;
+  opacity: 0.6;
+}
+
+/* =========================
+   PROJECT PAGE UPGRADE ✨
+========================= */
+
+.projects {
+  padding: 90px 70px;
+}
+
+/* header spacing */
+.projects-header {
+  margin-bottom: 60px;
+  max-width: 750px;
+}
+
+/* project cards become actual cards */
+.project-card {
+  background: #fffaf5;
+  border: 1px solid #e3c9b6;
+  border-radius: 14px;
+  padding: 30px;
+  margin-bottom: 50px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+  transition: 0.3s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 45px rgba(0,0,0,0.10);
+}
+
+/* project titles */
+.project-card h2 {
+  font-size: 22px;
+  margin-bottom: 10px;
+  color: #5c4438;
+}
+
+/* description text */
+.project-card p {
+  color: #6b5a52;
+  line-height: 1.6;
+}
+
+/* image gallery upgrade */
+.project-images {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+.project-images img {
+  width: 220px;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid #e3c9b6;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.project-images img:hover {
+  transform: scale(1.04);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+/* file button section */
+.project-file {
+  margin-top: 20px;
+  padding: 20px;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #fff, #f6e6da);
+  border: 1px solid #e3c9b6;
+}

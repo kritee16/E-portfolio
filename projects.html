@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects | Portfolio</title>
+  <link rel="stylesheet" href="stylesheet.css">
+
+  <!-- LIGHTBOX FIX CSS -->
+  <style>
+    .project-images img {
+      width: 200px;
+      margin: 10px;
+      cursor: pointer;
+      border-radius: 10px;
+      transition: transform 0.2s;
+    }
+
+    .project-images img:hover {
+      transform: scale(1.05);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.85);
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+    }
+
+    .lightbox img {
+      max-width: 90%;
+      max-height: 90%;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="nav">
+  <div class="logo">Ramduth Doveshna🎀</div>
+  <p class="module">Communication & Business Skills for IT – Year 1 (Sem 1 & Sem 2)</p>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="achievements.html">Achievements</a>
+    <a href="projects.html" class="active">Projects</a>
+    <a href="reflection.html">Reflection</a>
+  </nav>
+</header>
+
+<main class="projects">
+
+  <section class="projects-header">
+    <p class="tag">Projects</p>
+
+    <h1>
+      Semester work and practical applications<br>
+      of my learning.
+    </h1>
+
+    <p class="desc">
+      These projects reflect my ability to communicate ideas, work collaboratively,
+      and apply what I have learned throughout Semester 1 and Semester 2.
+    </p>
+  </section>
+
+  <!-- PROJECT 1 -->
+  <section class="project-card">
+
+    <h2>Scavenger Hunt (Semester 1)</h2>
+
+    <p>
+      This group activity involved interpreting creative captions and capturing photos as part of a collaborative scavenger hunt. During this task, I enjoyed working with my group as it required communication, coordination, and quick decision-making. At first, it was a bit challenging to align everyone’s ideas, but as we progressed, we became more organised and creative in how we approached each task. This activity helped me understand the importance of teamwork and clear communication in completing tasks effectively.
+    </p>
+
+    <div class="project-images">
+      <img src="./sem1.jpeg" alt="Scavenger Hunt image 1" onclick="openLightbox(this)">
+      <img src="./sem2.jpeg" alt="Scavenger Hunt image 2" onclick="openLightbox(this)">
+      <img src="./sem3.jpeg" alt="Scavenger Hunt image 3" onclick="openLightbox(this)">
+    </div>
+
+  </section>
+
+  <!-- PROJECT 2 -->
+  <section class="project-card">
+
+    <h2>Business Plan Group Assignment (Semester 1)</h2>
+
+    <p>
+      This assignment involved developing a business plan in the Mauritian context as a group. I found this task insightful as it required both creativity and structured thinking. While working on it, I learned how important it is to divide responsibilities and ensure that everyone contributes effectively. It also improved my understanding of how business ideas are planned and presented in a professional format.
+    </p>
+
+    <div class="project-file">
+      <p><strong>Business Plan Document</strong></p>
+
+      <a href="./business-plan.pdf" class="btn" target="_blank">
+        View Business Plan
+      </a>
+    </div>
+
+  </section>
+
+  <!-- PROJECT 3 -->
+  <section class="project-card">
+
+    <h2>Interview Activity (Semester 2)</h2>
+
+    <p>
+      This activity involved conducting and participating in an interview exercise during Semester 2. I initially felt a bit nervous, especially when speaking and responding in a structured setting. However, as the activity progressed, I became more confident and comfortable expressing myself. This experience helped me improve my communication skills, especially in terms of clarity, confidence, and active listening.
+    </p>
+
+    <div class="project-images">
+      <img src="./interview.jpeg" alt="Interview activity image" onclick="openLightbox(this)">
+    </div>
+
+  </section>
+
+</main>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" class="lightbox" onclick="closeLightbox()">
+  <img id="lightbox-img" src="" alt="expanded image">
+</div>
+
+<script>
+function openLightbox(img) {
+  document.getElementById("lightbox").style.display = "flex";
+  document.getElementById("lightbox-img").src = img.src;
+}
+
+function closeLightbox() {
+  document.getElementById("lightbox").style.display = "none";
+  document.getElementById("lightbox-img").src = "";
+}
+</script>
+
+<footer>
+  <p>© 2026 Ramduth Doveshna , 2514232</p>
+</footer>
+
+</body>
+</html>
